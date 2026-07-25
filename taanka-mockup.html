@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taanka — Handmade by Local Tailors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Taanka — design tokens
+   Palette: indigo dye-vat + turmeric accent + raw cotton ground
+   Type: Fraunces (display) / Inter (body) / JetBrains Mono (utility, labels)
+   ========================================================================== */
+:root {
+  --indigo-950: #1b2440;
+  --indigo-800: #24304f;
+  --indigo-600: #3a4a75;
+  --indigo-400: #6a7bab;
+  --cotton: #f3ecdd;
+  --cotton-warm: #ece0c8;
+  --ink: #211c14;
+  --marigold: #e0a72e;
+  --marigold-dark: #b9841c;
+  --brick: #a94a3a;
+  --thread: #c9b98f;
+  --white: #fffdf8;
+
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius: 4px;
+  --shadow-card: 0 2px 0 rgba(27, 36, 64, 0.08), 0 12px 24px -16px rgba(27, 36, 64, 0.35);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--cotton);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: inherit; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0 0 0.4em;
+  color: var(--indigo-950);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--brick);
+  margin: 0 0 0.9em;
+}
+
+code {
+  font-family: var(--font-mono);
+  background: rgba(27,36,64,0.06);
+  padding: 0.1em 0.4em;
+  border-radius: 3px;
+  font-size: 0.85em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--marigold-dark);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  padding: 0.85em 1.6em;
+  border-radius: var(--radius);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn--primary {
+  background: var(--indigo-950);
+  color: var(--cotton);
+}
+.btn--primary:hover { background: var(--indigo-800); }
+.btn--ghost {
+  background: transparent;
+  color: var(--indigo-950);
+  border-color: var(--indigo-950);
+}
+.btn--ghost:hover { background: rgba(27,36,64,0.06); }
+.btn--wide { width: 100%; text-align: center; padding: 1em; font-size: 0.95rem; }
+.btn--whatsapp {
+  background: #1f7a4d;
+  color: var(--white);
+  font-size: 0.78rem;
+  padding: 0.6em 1em;
+}
+.btn--whatsapp:hover { background: #185f3c; }
+.btn[disabled] { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* ---------- nav ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--cotton);
+  border-bottom: 1px solid rgba(27,36,64,0.12);
+}
+.nav__inner {
+  max-width: 1160px; margin: 0 auto; padding: 1.1rem 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav__logo {
+  font-family: var(--font-display); font-size: 1.4rem; font-weight: 600;
+  text-decoration: none; color: var(--indigo-950);
+}
+.nav__logo-dot { color: var(--marigold-dark); }
+.nav__links { display: flex; gap: 1.8rem; }
+.nav__links a {
+  text-decoration: none; font-size: 0.88rem; font-weight: 500;
+  color: var(--indigo-800);
+}
+.nav__links a:hover { color: var(--brick); }
+@media (max-width: 640px) { .nav__links { gap: 1rem; font-size: 0.8rem; } }
+
+/* ---------- hero ---------- */
+.hero { position: relative; padding: 5.5rem 1.5rem 4.5rem; }
+.hero__inner { max-width: 760px; margin: 0 auto; text-align: left; }
+.hero__title {
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+}
+.hero__sub {
+  max-width: 54ch; font-size: 1.05rem; color: var(--indigo-800);
+  margin: 1.1rem 0 2rem;
+}
+.hero__cta { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+.hero__stitch { display: block; width: 100%; height: 20px; margin-top: 3.5rem; }
+
+/* ---------- sections ---------- */
+.section { max-width: 1160px; margin: 0 auto; padding: 4.5rem 1.5rem; }
+.section--muted { background: var(--cotton-warm); max-width: none; }
+.section--muted > * { max-width: 1160px; margin-left: auto; margin-right: auto; }
+.section__head { max-width: 640px; margin-bottom: 2.6rem; }
+.section__lede { color: var(--indigo-800); font-size: 0.98rem; }
+
+/* ---------- artisan grid ---------- */
+.status-msg { font-family: var(--font-mono); font-size: 0.85rem; color: var(--indigo-600); margin-bottom: 1rem; }
+.status-msg.error { color: var(--brick); }
+.status-msg:empty { display: none; }
+
+.artisan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.6rem;
+}
+.artisan-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.artisan-card__photo {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover;
+  background: var(--cotton-warm);
+}
+.artisan-card__body { padding: 1.3rem 1.3rem 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+.artisan-card__name { font-size: 1.15rem; margin: 0; }
+.artisan-card__craft {
+  font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--marigold-dark);
+}
+.artisan-card__meta { font-size: 0.82rem; color: var(--indigo-600); }
+.artisan-card__bio { font-size: 0.9rem; color: var(--ink); flex: 1; }
+.artisan-card__gallery { display: flex; gap: 0.4rem; margin-top: 0.3rem; }
+.artisan-card__gallery img {
+  width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px;
+}
+.artisan-card__actions {
+  display: flex; gap: 0.6rem; margin-top: 0.8rem; flex-wrap: wrap;
+}
+
+/* ---------- steps ---------- */
+.steps {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+.steps__item { padding-right: 1rem; }
+.steps__mark {
+  display: block; font-family: var(--font-mono); font-size: 0.85rem;
+  color: var(--brick); margin-bottom: 0.5rem;
+}
+.steps__item h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+.steps__item p { font-size: 0.9rem; color: var(--indigo-800); margin: 0; }
+
+/* ---------- order form ---------- */
+.order-form {
+  max-width: 620px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  padding: 2.2rem;
+}
+.form-row { margin-bottom: 1.3rem; display: flex; flex-direction: column; gap: 0.4rem; }
+.form-row--split { flex-direction: row; gap: 1rem; }
+.form-row--split > div { flex: 1; display: flex; flex-direction: column; gap: 0.4rem; }
+label {
+  font-family: var(--font-mono); font-size: 0.76rem; text-transform: uppercase;
+  letter-spacing: 0.04em; color: var(--indigo-800);
+}
+input, select, textarea {
+  font-family: var(--font-body); font-size: 0.95rem;
+  padding: 0.7em 0.8em; border: 1.5px solid rgba(27,36,64,0.2);
+  border-radius: var(--radius); background: var(--cotton);
+  color: var(--ink);
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--indigo-600); outline: none;
+}
+input.invalid, select.invalid, textarea.invalid { border-color: var(--brick); }
+.error-msg {
+  font-size: 0.78rem; color: var(--brick); min-height: 1em;
+}
+.order-result {
+  margin-top: 1.2rem; font-size: 0.9rem; padding: 0.9em 1em;
+  border-radius: var(--radius); display: none;
+}
+.order-result.show { display: block; }
+.order-result.success { background: #e5f3ea; color: #205e39; }
+.order-result.failure { background: #f8e5e1; color: #8a2f1f; }
+
+/* ---------- footer ---------- */
+.footer { border-top: 1px solid rgba(27,36,64,0.12); padding: 2rem 1.5rem; }
+.footer__inner {
+  max-width: 1160px; margin: 0 auto; display: flex; justify-content: space-between;
+  flex-wrap: wrap; gap: 0.6rem; font-size: 0.8rem; color: var(--indigo-600);
+}
+.footer__stitch { font-family: var(--font-mono); letter-spacing: 0.15em; }
+
+@media (max-width: 560px) {
+  .form-row--split { flex-direction: column; }
+  .order-form { padding: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">Taanka<span class="nav__logo-dot">.</span></a>
+      <nav class="nav__links">
+        <a href="#artisans">Tailors</a>
+        <a href="#order">Place an order</a>
+        <a href="#how">How it works</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero__inner">
+      <p class="eyebrow">तांका · a stitch that holds two pieces of cloth together</p>
+      <h1 class="hero__title">Every garment starts<br> with a name, not a factory.</h1>
+      <p class="hero__sub">Taanka connects you directly with independent tailors in your city —
+        real people, real measurements, real thread. Browse their work, send your
+        measurements, and get something made specifically for you.</p>
+      <div class="hero__cta">
+        <a href="#artisans" class="btn btn--primary">Browse tailors</a>
+        <a href="#order" class="btn btn--ghost">Start a custom order</a>
+      </div>
+    </div>
+    <svg class="hero__stitch" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="20" x2="1200" y2="20" stroke="var(--thread)" stroke-width="2" stroke-dasharray="10 10"/>
+    </svg>
+  </section>
+
+  <!-- ===== ARTISANS ===== -->
+  <section id="artisans" class="section">
+    <div class="section__head">
+      <p class="eyebrow">The workshop floor</p>
+      <h2>Meet the tailors</h2>
+      <p class="section__lede">This is a mockup — tailor profiles below are demo data baked
+        directly into the page, not loaded from a live backend.</p>
+    </div>
+
+    <div id="artisan-status" class="status-msg"></div>
+    <div id="artisan-grid" class="artisan-grid"></div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section id="how" class="section section--muted">
+    <div class="section__head">
+      <p class="eyebrow">The process</p>
+      <h2>From measurement to doorstep</h2>
+    </div>
+    <ol class="steps">
+      <li class="steps__item">
+        <span class="steps__mark">01</span>
+        <h3>Pick a tailor</h3>
+        <p>Browse portfolios by specialty — bridal wear, everyday kurtas, alterations, or formal wear.</p>
+      </li>
+      <li class="steps__item">
+        <span class="steps__mark">02</span>
+        <h3>Send your measurements</h3>
+        <p>Fill the order form with your measurements, fabric choice, and any reference photos.</p>
+      </li>
+      <li class="steps__item">
+        <span class="steps__mark">03</span>
+        <h3>Tailor confirms &amp; stitches</h3>
+        <p>Your chosen artisan reviews the order and gets to work — you'll get a notification at each stage.</p>
+      </li>
+      <li class="steps__item">
+        <span class="steps__mark">04</span>
+        <h3>Delivered to you</h3>
+        <p>Your finished piece is packed and delivered, made for nobody's body but yours.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===== ORDER FORM ===== -->
+  <section id="order" class="section">
+    <div class="section__head">
+      <p class="eyebrow">Custom order</p>
+      <h2>Tell us what to make</h2>
+      <p class="section__lede">This is a mockup form — it validates your input in the browser,
+        then just shows a success message. Nothing is saved or sent anywhere.</p>
+    </div>
+
+    <form id="order-form" class="order-form" novalidate>
+      <div class="form-row">
+        <label for="customerName">Your name</label>
+        <input type="text" id="customerName" name="customerName" placeholder="e.g. Ananya Sharma" required>
+        <span class="error-msg" data-for="customerName"></span>
+      </div>
+
+      <div class="form-row">
+        <label for="customerPhone">Phone number</label>
+        <input type="tel" id="customerPhone" name="customerPhone" placeholder="10-digit mobile number" required>
+        <span class="error-msg" data-for="customerPhone"></span>
+      </div>
+
+      <div class="form-row">
+        <label for="artisanId">Choose your tailor</label>
+        <select id="artisanId" name="artisanId" required>
+          <option value="">Select a tailor</option>
+        </select>
+        <span class="error-msg" data-for="artisanId"></span>
+      </div>
+
+      <div class="form-row">
+        <label for="garmentType">Garment type</label>
+        <select id="garmentType" name="garmentType" required>
+          <option value="">Select a garment</option>
+          <option value="Kurta">Kurta</option>
+          <option value="Blouse">Blouse</option>
+          <option value="Suit / Sherwani">Suit / Sherwani</option>
+          <option value="Lehenga">Lehenga</option>
+          <option value="Alteration">Alteration</option>
+          <option value="Other">Other</option>
+        </select>
+        <span class="error-msg" data-for="garmentType"></span>
+      </div>
+
+      <div class="form-row form-row--split">
+        <div>
+          <label for="chest">Chest / bust (in)</label>
+          <input type="number" id="chest" name="chest" min="10" max="80" step="0.5" required>
+        </div>
+        <div>
+          <label for="waist">Waist (in)</label>
+          <input type="number" id="waist" name="waist" min="10" max="80" step="0.5" required>
+        </div>
+        <div>
+          <label for="length">Length (in)</label>
+          <input type="number" id="length" name="length" min="5" max="80" step="0.5" required>
+        </div>
+      </div>
+      <span class="error-msg" data-for="measurements"></span>
+
+      <div class="form-row">
+        <label for="fabricChoice">Fabric &amp; color preference</label>
+        <textarea id="fabricChoice" name="fabricChoice" rows="3" placeholder="e.g. Maroon raw silk, or 'surprise me from your stock'"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--wide" id="order-submit-btn">
+        Submit order
+      </button>
+
+      <div id="order-result" class="order-result" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <span>Taanka — a student project connecting local tailors with customers.</span>
+      <span class="footer__stitch">— · — · — · — · —</span>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================================================
+    // Taanka — mockup logic (no backend, everything is local demo data)
+    // ==========================================================================
+
+    const artisanGrid = document.getElementById("artisan-grid");
+    const artisanStatus = document.getElementById("artisan-status");
+    const artisanSelect = document.getElementById("artisanId");
+
+    const DEMO_ARTISANS = [
+      {
+        id: 1,
+        name: "Rukhsana Begum",
+        craft: "Bridal & occasion wear",
+        yearsExperience: 18,
+        city: "Jaipur",
+        bio: "Rukhsana has been hand-embroidering bridal lehengas for 18 years, trained by her mother in Sanganer.",
+        photoUrl: "https://images.unsplash.com/photo-1594736797933-d0c6c9b0e5e6?w=600&q=60",
+        gallery: [
+          "https://images.unsplash.com/photo-1610030181087-540f4b47fed0?w=300&q=60",
+          "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=300&q=60"
+        ],
+        whatsappNumber: "911234567890"
+      },
+      {
+        id: 2,
+        name: "Manohar Lal Verma",
+        craft: "Men's formal wear & sherwani",
+        yearsExperience: 27,
+        city: "Jaipur",
+        bio: "Manohar ji runs a two-generation tailoring shop specializing in sherwanis and bandhgalas for weddings.",
+        photoUrl: "https://images.unsplash.com/photo-1520975954732-35dd22299614?w=600&q=60",
+        gallery: [
+          "https://images.unsplash.com/photo-1617137968427-85924c800a22?w=300&q=60",
+          "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=300&q=60"
+        ],
+        whatsappNumber: "911234567891"
+      },
+      {
+        id: 3,
+        name: "Fatima Sheikh",
+        craft: "Everyday kurtas & alterations",
+        yearsExperience: 9,
+        city: "Jaipur",
+        bio: "Fatima specializes in quick-turnaround alterations and comfortable everyday kurtas for the whole family.",
+        photoUrl: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=600&q=60",
+        gallery: [
+          "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=300&q=60",
+          "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300&q=60"
+        ],
+        whatsappNumber: "911234567892"
+      }
+    ];
+
+    function whatsappLink(artisan) {
+      const msg = encodeURIComponent(
+        `Hi ${artisan.name}, I found your profile on Taanka and would like to ask about a custom order.`
+      );
+      return `https://wa.me/${artisan.whatsappNumber}?text=${msg}`;
+    }
+
+    function renderArtisans(artisans) {
+      artisanGrid.innerHTML = artisans.map(a => `
+        <article class="artisan-card">
+          <img class="artisan-card__photo" src="${a.photoUrl}" alt="${a.name} in their workshop" loading="lazy">
+          <div class="artisan-card__body">
+            <p class="artisan-card__craft">${a.craft}</p>
+            <h3 class="artisan-card__name">${a.name}</h3>
+            <p class="artisan-card__meta">${a.yearsExperience} years of experience · ${a.city}</p>
+            <p class="artisan-card__bio">${a.bio}</p>
+            ${a.gallery && a.gallery.length ? `
+              <div class="artisan-card__gallery">
+                ${a.gallery.slice(0, 3).map(src => `<img src="${src}" alt="Sample work by ${a.name}" loading="lazy">`).join("")}
+              </div>` : ""
+            }
+            <div class="artisan-card__actions">
+              <a class="btn btn--whatsapp" target="_blank" rel="noopener" href="${whatsappLink(a)}">
+                Chat on WhatsApp
+              </a>
+              <a class="btn btn--ghost" href="#order" data-artisan-id="${a.id}">Order from them</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      // Wire "Order from them" buttons to pre-select this artisan in the form.
+      artisanGrid.querySelectorAll("[data-artisan-id]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          artisanSelect.value = btn.getAttribute("data-artisan-id");
+        });
+      });
+    }
+
+    function populateArtisanSelect(artisans) {
+      artisanSelect.innerHTML =
+        `<option value="">Select a tailor</option>` +
+        artisans.map(a => `<option value="${a.id}">${a.name} — ${a.craft}</option>`).join("");
+    }
+
+    function loadArtisans() {
+      // Mockup: no network call, just render the built-in demo data.
+      artisanStatus.textContent = "";
+      renderArtisans(DEMO_ARTISANS);
+      populateArtisanSelect(DEMO_ARTISANS);
+    }
+
+    // ---------------------------------------------------------------------
+    // Order form: client-side validation, then a simulated "submission"
+    // ---------------------------------------------------------------------
+    const form = document.getElementById("order-form");
+    const resultBox = document.getElementById("order-result");
+    const submitBtn = document.getElementById("order-submit-btn");
+
+    function setError(field, message) {
+      const el = form.querySelector(`.error-msg[data-for="${field}"]`);
+      const input = form.querySelector(`[name="${field}"]`);
+      if (el) el.textContent = message || "";
+      if (input) input.classList.toggle("invalid", Boolean(message));
+    }
+
+    function validateForm(data) {
+      let valid = true;
+
+      if (!data.customerName || data.customerName.trim().length < 2) {
+        setError("customerName", "Please enter your full name.");
+        valid = false;
+      } else setError("customerName", "");
+
+      if (!/^\d{10}$/.test(data.customerPhone.replace(/\D/g, "").slice(-10))) {
+        setError("customerPhone", "Enter a valid 10-digit phone number.");
+        valid = false;
+      } else setError("customerPhone", "");
+
+      if (!data.artisanId) {
+        setError("artisanId", "Please choose a tailor.");
+        valid = false;
+      } else setError("artisanId", "");
+
+      if (!data.garmentType) {
+        setError("garmentType", "Please select a garment type.");
+        valid = false;
+      } else setError("garmentType", "");
+
+      const chest = parseFloat(data.chest);
+      const waist = parseFloat(data.waist);
+      const length = parseFloat(data.length);
+      if ([chest, waist, length].some(n => isNaN(n) || n <= 0)) {
+        setError("measurements", "All three measurements must be positive numbers (in inches).");
+        valid = false;
+      } else setError("measurements", "");
+
+      return valid;
+    }
+
+    function showResult(message, type) {
+      resultBox.textContent = message;
+      resultBox.className = `order-result show ${type}`;
+    }
+
+    let mockOrderCounter = 1000;
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      resultBox.className = "order-result";
+
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+
+      if (!validateForm(data)) {
+        showResult("Please fix the highlighted fields above.", "failure");
+        return;
+      }
+
+      const selectedArtisan = DEMO_ARTISANS.find(a => a.id === Number(data.artisanId));
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting…";
+
+      // Simulate a network delay, then "succeed" — nothing is actually saved.
+      setTimeout(() => {
+        mockOrderCounter += 1;
+        showResult(
+          `Order #${mockOrderCounter} submitted! (This is a mockup — nothing was actually saved.) ` +
+          `${selectedArtisan ? selectedArtisan.name : "Your tailor"} would confirm shortly in the real app — ` +
+          `you could also message them directly on WhatsApp.`,
+          "success"
+        );
+        form.reset();
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit order";
+      }, 600);
+    });
+
+    loadArtisans();
+  </script>
+</body>
+</html>
